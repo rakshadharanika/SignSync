@@ -1,121 +1,109 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
 @layer base {
   :root {
-    /* Accessible teal palette - calming and inclusive */
-    --background: 180 20% 99%;
-    --foreground: 200 25% 15%;
+    /* Light theme: crisp white background with lavender & soft purple palette */
+    --background: 0 0% 100%;
+    --foreground: 249 40% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 200 25% 15%;
+    --card-foreground: 249 40% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 200 25% 15%;
+    --popover-foreground: 249 40% 16%;
 
-    /* Teal primary - accessible and calming */
-    --primary: 174 62% 32%;
+    /* Soft royal purple primary */
+    --primary: 262 72% 56%;
     --primary-foreground: 0 0% 100%;
 
-    /* Soft secondary */
-    --secondary: 180 20% 94%;
-    --secondary-foreground: 200 25% 20%;
+    /* Soft lavender surfaces */
+    --secondary: 255 60% 96%;
+    --secondary-foreground: 255 38% 28%;
 
-    --muted: 180 15% 92%;
-    --muted-foreground: 200 15% 45%;
+    --muted: 255 45% 95%;
+    --muted-foreground: 250 18% 45%;
 
-    /* Warm accent */
-    --accent: 38 92% 50%;
+    /* Periwinkle / soft violet accent */
+    --accent: 268 78% 66%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    /* High contrast borders */
-    --border: 180 15% 85%;
-    --input: 180 15% 85%;
-    --ring: 174 62% 32%;
+    --border: 255 32% 89%;
+    --input: 255 32% 88%;
+    --ring: 262 72% 56%;
 
     --radius: 1rem;
 
-    /* Custom design tokens */
-    --success: 158 64% 42%;
+    /* Status tokens */
+    --success: 158 64% 38%;
     --success-foreground: 0 0% 100%;
-    
-    --warning: 38 92% 50%;
+
+    --warning: 38 92% 48%;
     --warning-foreground: 0 0% 100%;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(174 62% 32%), hsl(180 55% 40%));
-    --gradient-accent: linear-gradient(135deg, hsl(38 92% 50%), hsl(28 85% 55%));
-    --gradient-surface: linear-gradient(180deg, hsl(180 20% 99%), hsl(180 15% 96%));
-    
-    /* Shadows */
-    --shadow-sm: 0 2px 8px -2px hsl(200 25% 15% / 0.08);
-    --shadow-md: 0 8px 24px -8px hsl(200 25% 15% / 0.12);
-    --shadow-lg: 0 16px 48px -12px hsl(200 25% 15% / 0.18);
-    --shadow-glow: 0 0 32px hsl(174 62% 32% / 0.25);
+    /* Lavender gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(262 72% 56%), hsl(276 68% 64%));
+    --gradient-accent: linear-gradient(135deg, hsl(255 85% 96%), hsl(270 80% 94%));
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100%), hsl(255 60% 98%));
+
+    /* Soft lavender shadows */
+    --shadow-sm: 0 2px 10px -2px hsl(262 45% 30% / 0.06);
+    --shadow-md: 0 8px 24px -8px hsl(262 45% 30% / 0.10);
+    --shadow-lg: 0 18px 42px -12px hsl(262 50% 35% / 0.16);
+    --shadow-glow: 0 0 28px hsl(262 72% 56% / 0.22);
 
     /* Sidebar */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 255 67% 98%;
+    --sidebar-foreground: 250 32% 24%;
+    --sidebar-primary: 262 72% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 255 65% 93%;
+    --sidebar-accent-foreground: 262 60% 36%;
+    --sidebar-border: 255 32% 90%;
+    --sidebar-ring: 262 72% 56%;
   }
 
   .dark {
-    --background: 200 25% 8%;
-    --foreground: 180 20% 95%;
+    --background: 252 30% 10%;
+    --foreground: 255 40% 96%;
 
-    --card: 200 25% 12%;
-    --card-foreground: 180 20% 95%;
+    --card: 252 28% 14%;
+    --card-foreground: 255 40% 96%;
 
-    --popover: 200 25% 12%;
-    --popover-foreground: 180 20% 95%;
+    --popover: 252 28% 14%;
+    --popover-foreground: 255 40% 96%;
 
-    --primary: 174 55% 45%;
-    --primary-foreground: 200 25% 8%;
+    --primary: 263 75% 68%;
+    --primary-foreground: 252 35% 10%;
 
-    --secondary: 200 20% 18%;
-    --secondary-foreground: 180 20% 90%;
+    --secondary: 252 24% 20%;
+    --secondary-foreground: 255 35% 90%;
 
-    --muted: 200 20% 18%;
-    --muted-foreground: 180 15% 60%;
+    --muted: 252 22% 20%;
+    --muted-foreground: 252 16% 65%;
 
-    --accent: 38 85% 55%;
-    --accent-foreground: 200 25% 8%;
+    --accent: 270 72% 72%;
+    --accent-foreground: 252 35% 10%;
 
-    --destructive: 0 65% 45%;
+    --destructive: 0 65% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 200 20% 22%;
-    --input: 200 20% 22%;
-    --ring: 174 55% 45%;
+    --border: 252 22% 24%;
+    --input: 252 22% 24%;
+    --ring: 263 75% 68%;
 
     --success: 158 55% 45%;
     --warning: 38 85% 55%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(174 55% 45%), hsl(180 50% 50%));
-    --gradient-surface: linear-gradient(180deg, hsl(200 25% 8%), hsl(200 25% 10%));
-    
-    --shadow-glow: 0 0 32px hsl(174 55% 45% / 0.3);
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --gradient-primary: linear-gradient(135deg, hsl(263 75% 68%), hsl(278 70% 72%));
+    --gradient-surface: linear-gradient(180deg, hsl(252 30% 10%), hsl(252 28% 13%));
+    --shadow-glow: 0 0 28px hsl(263 75% 68% / 0.28);
   }
 }
 
@@ -138,45 +126,31 @@
     @apply font-semibold tracking-tight;
   }
 
-  /* Focus styles for accessibility */
   *:focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 
-  /* Skip link for keyboard navigation */
   .skip-link {
     @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg;
   }
 }
 
 @layer components {
-  /* Feature card with hover effects */
   .feature-card {
-    @apply relative overflow-hidden rounded-2xl bg-card p-6 transition-all duration-300;
-    box-shadow: var(--shadow-md);
+    @apply relative overflow-hidden rounded-2xl bg-card border border-border/80 p-6 transition-all duration-300;
+    box-shadow: var(--shadow-sm);
   }
 
   .feature-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
+    border-color: hsl(262 60% 80%);
   }
 
-  .feature-card:focus-within {
-    box-shadow: var(--shadow-glow);
+  .lavender-panel {
+    background: var(--gradient-accent);
+    @apply rounded-2xl border border-primary/15;
   }
 
-  /* Status indicator pulse */
-  .status-pulse {
-    @apply relative;
-  }
-
-  .status-pulse::before {
-    content: '';
-    @apply absolute inset-0 rounded-full animate-ping opacity-75;
-    background: inherit;
-  }
-
-  /* Large touch-friendly button */
   .touch-button {
     @apply min-h-[56px] min-w-[56px] flex items-center justify-center rounded-2xl font-medium transition-all duration-200;
   }
@@ -185,7 +159,6 @@
     transform: scale(0.96);
   }
 
-  /* Gradient text */
   .gradient-text {
     background: var(--gradient-primary);
     -webkit-background-clip: text;
@@ -195,15 +168,14 @@
 }
 
 @layer utilities {
-  /* Smooth fade in animation */
   .animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
+    animation: fadeIn 0.4s ease-out forwards;
   }
 
   @keyframes fadeIn {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
@@ -211,7 +183,6 @@
     }
   }
 
-  /* Pulse animation for active states */
   .animate-pulse-soft {
     animation: pulseSoft 2s ease-in-out infinite;
   }
@@ -221,21 +192,22 @@
       opacity: 1;
     }
     50% {
-      opacity: 0.7;
+      opacity: 0.72;
     }
   }
 
-  /* Scale animation for buttons */
-  .animate-scale {
-    animation: scale 0.2s ease-out forwards;
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out forwards;
   }
 
-  @keyframes scale {
+  @keyframes scaleIn {
     0% {
-      transform: scale(0.95);
+      transform: scale(0.94);
+      opacity: 0.8;
     }
     100% {
       transform: scale(1);
+      opacity: 1;
     }
   }
 }

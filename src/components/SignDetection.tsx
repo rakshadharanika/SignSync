@@ -724,7 +724,7 @@ export function SignDetection({ language, onDetection }: SignDetectionProps) {
           autoPlay
           playsInline
           muted
-          className="absolute top-3 right-3 w-40 h-28 rounded-lg border-2 border-white shadow-lg opacity-90"
+          className="hidden"
           aria-hidden="true"
         />
         
@@ -852,7 +852,7 @@ export function SignDetection({ language, onDetection }: SignDetectionProps) {
       {/* Instructions */}
       <div className="mt-4 p-3 rounded-lg bg-muted/50">
         <p className="text-xs text-muted-foreground text-center">
-          <strong>Supported signs:</strong> Numbers (1-10), Hello (open palm), Yes (thumbs up), No (fist), I Love You, Thank You
+          <strong>Legacy Rule-Based Baseline (Non-ML):</strong> Simple finger-extension rules (not a trained model). Reference images shown above are ASL one-handed illustrations. Use Live Sign Detection for the new ML pipeline.
         </p>
       </div>
     </article>

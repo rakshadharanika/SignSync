@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Volume2, VolumeX, Loader2 } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -9,18 +9,27 @@ interface TextToSpeechButtonProps {
   className?: string;
 }
 
-export function TextToSpeechButton({ text, language, className }: TextToSpeechButtonProps) {
+const BCP47_MAP: Record<string, string> = {
+  en: "en-IN",
+  ta: "ta-IN",
+  hi: "hi-IN",
+};
+
+export function TextToSpeechButton({
+  text,
+  language,
+  className,
+}: TextToSpeechButtonProps) {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   const speak = () => {
-    if (!text || isSpeaking) return;
+    if (!text || isSpeaking || !("speechSynthesis" in window)) return;
 
-    // Cancel any ongoing speech
     window.speechSynthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = language;
-    utterance.rate = 0.9;
+    utterance.lang = BCP47_MAP[language] || language || "en-IN";
+    utterance.rate = 0.92;
     utterance.pitch = 1;
 
     utterance.onstart = () => setIsSpeaking(true);
@@ -42,17 +51,17 @@ export function TextToSpeechButton({ text, language, className }: TextToSpeechBu
       variant="outline"
       size="sm"
       onClick={isSpeaking ? stop : speak}
-      className={cn("gap-2", className)}
+      className={cn("gap-2 border-primary/30 hover:bg-primary/10", className)}
       aria-label={isSpeaking ? "Stop speaking" : "Speak text aloud"}
     >
       {isSpeaking ? (
         <>
-          <VolumeX className="h-4 w-4" />
+          <VolumeX className="h-4 w-4 text-primary" />
           Stop
         </>
       ) : (
         <>
-          <Volume2 className="h-4 w-4" />
+          <Volume2 className="h-4 w-4 text-primary" />
           Speak
         </>
       )}

@@ -1,0 +1,57 @@
+{
+  "experiment": "svm_vs_2dcnn_islan_static",
+  "scope": "Isolated static ISLAN image comparison only (HOG+SVM vs Lightweight 2D-CNN).",
+  "excluded_models": [
+    "mlp",
+    "cnn1d"
+  ],
+  "representation_note": "SVM uses hand-crafted HOG features from grayscale images; 2D-CNN uses raw RGB pixels. Both are evaluated on the exact same underlying image files and LOSO folds.",
+  "random_seed": 42,
+  "hog_config": {
+    "image_width": 64,
+    "image_height": 64,
+    "block_size": 16,
+    "block_stride": 8,
+    "cell_size": 8,
+    "nbins": 9
+  },
+  "image_loading_strategy": "single_pass_shared_decode_with_jpeg_reduced_4x_and_letterbox_square_padding (decodes each image once; uses cv2.IMREAD_REDUCED_COLOR_4 for JPEGs with min side >= 1024 px; pads to square preserving aspect ratio with NO auto-rotation before resizing to 64x64 HOG / 96x96x3 RGB)",
+  "validation_selection_strategy": "full_coverage_signer_excluding_test (prefers sorted training signers covering all 60 classes; never selects test signer; never selects signer_6 when a full-coverage signer exists)",
+  "svm_config": {
+    "kernel": "rbf",
+    "C": 10.0,
+    "gamma": "scale",
+    "class_weight": "balanced",
+    "scaler": "StandardScaler (fitted on train fold only)",
+    "inner_cv_tuning_requested": false
+  },
+  "cnn2d_config": {
+    "image_height": 96,
+    "image_width": 96,
+    "channels": 3,
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "epochs": 60,
+    "early_stopping_patience": 12,
+    "dropout_conv": 0.1,
+    "dropout_head": 0.2,
+    "bn_momentum": 0.85,
+    "spatial_pooling": "flatten_6x6x64",
+    "use_augmentation": true
+  },
+  "augmentation_note": "Training-only augmentation (rotation, zoom, translation, contrast). Horizontal flip is DISABLED. Validation and test images are NEVER augmented.",
+  "manifest_path": "F:\\SignSpeakApp\\data\\interim\\dataset_manifest.csv",
+  "image_root": "data\\processed\\ISLAN_orientation_corrected",
+  "image_source": "processed_orientation_corrected",
+  "output_dir": "evaluation_results\\orientation_corrected_svm_vs_2dcnn_remaining",
+  "models_dir": "F:\\SignSpeakApp\\models\\experiments\\loso_runs",
+  "save_fold_models": false,
+  "requested_folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "started_at": "2026-12-30T15:39:38.373267+00:00"
+}

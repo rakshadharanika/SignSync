@@ -1,0 +1,25 @@
+# SignSpeak Backend Dependencies (Windows 11, Python 3.10+, 8 GB RAM CPU-only)
+# Core API & Utilities
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+numpy>=1.26.0,<2.3.0
+pandas>=2.1.0
+pillow>=10.3.0
+
+# Machine Learning (Model 1: SVM & Model 2: MLP)
+scikit-learn>=1.4.2
+joblib>=1.4.0
+
+# Computer Vision & Hand Landmark Extraction (Phase 2 Preprocessing)
+opencv-python>=4.9.0.80
+mediapipe==0.10.21
+
+# Deep Learning (Model 3: 1D-CNN — CPU-only build recommended for 8 GB RAM)
+# If installation fails or RAM is tight, SVM and MLP still work without TensorFlow.
+tensorflow-cpu>=2.16.1,<2.18.0
+
+# Testing
+pytest>=8.0.0
+httpx>=0.27.0

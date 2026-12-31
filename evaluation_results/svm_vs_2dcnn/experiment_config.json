@@ -1,0 +1,45 @@
+{
+  "experiment": "svm_vs_2dcnn_islan_static",
+  "scope": "Isolated static ISLAN image comparison only (HOG+SVM vs Lightweight 2D-CNN).",
+  "excluded_models": [
+    "mlp",
+    "cnn1d"
+  ],
+  "representation_note": "SVM uses hand-crafted HOG features from grayscale images; 2D-CNN uses raw RGB pixels. Both are evaluated on the exact same underlying image files and LOSO folds.",
+  "random_seed": 42,
+  "hog_config": {
+    "image_width": 64,
+    "image_height": 64,
+    "block_size": 16,
+    "block_stride": 8,
+    "cell_size": 8,
+    "nbins": 9
+  },
+  "svm_config": {
+    "kernel": "rbf",
+    "C": 10.0,
+    "gamma": "scale",
+    "class_weight": "balanced",
+    "scaler": "StandardScaler (fitted on train fold only)",
+    "inner_cv_tuning_requested": false
+  },
+  "cnn2d_config": {
+    "image_height": 96,
+    "image_width": 96,
+    "channels": 3,
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "epochs": 30,
+    "early_stopping_patience": 8,
+    "dropout_conv": 0.2,
+    "dropout_head": 0.35,
+    "use_augmentation": true
+  },
+  "augmentation_note": "Training-only augmentation (rotation, zoom, translation, contrast). Horizontal flip is DISABLED. Validation and test images are NEVER augmented.",
+  "manifest_path": "F:\\SignSpeakApp\\data\\interim\\dataset_manifest.csv",
+  "output_dir": "F:\\SignSpeakApp\\evaluation_results\\svm_vs_2dcnn",
+  "models_dir": "F:\\SignSpeakApp\\models\\experiments\\loso_runs",
+  "save_fold_models": false,
+  "requested_folds": "all",
+  "started_at": "2026-12-28T14:32:40.475155+00:00"
+}

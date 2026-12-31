@@ -1,126 +1,137 @@
-# SignSpeak
+# SignSync: A Real-Time Sign Recognition and Communication System Using Landmark-Based Machine Learning
 
-## Real-Time Sign Language to Voice and Text System  
-### Empowering Communication for People with Hearing and Speech Impairments
+Final-year engineering project for assisting people with hearing and speech impairments using **MediaPipe Hand Tracking**, **Indian Sign Language (ISL) Machine Learning Models (SVM, MLP, 1D-CNN)**, **Static Image Comparison (HOG + SVM vs. 2D-CNN)**, **FastAPI**, **React + TypeScript + Vite**, and **Web Speech Synthesis**.
 
----
-
-## 📌 Overview
-
-**SignSpeak** is a real-time assistive communication system designed to bridge the communication gap between **sign language users** and **non-signers**. Using a live camera feed, the system detects hand gestures, converts them into readable text, and optionally speaks them out loud using text-to-speech technology.
-
-This project focuses on **accessibility, inclusivity, and real-time interaction** using modern web and machine learning technologies.
+> **Honest Note:** Raw and processed ISL image/video datasets (`data/raw/`, `data/processed/`) are excluded from Git due to their large size (~6.48 GB locally). Historical six-fold LOSO evaluation results are stored separately in `evaluation_results/`, and deployment live-comparison models are stored in `models/experiments/`. Accuracy, precision, recall, F1-score, and confusion matrix values come strictly from real evaluation runs.
 
 ---
 
-## 🎯 Objectives
+## Key Features
 
-- Enable real-time sign language recognition
-- Convert sign language gestures into text
-- Provide voice output for better interaction
-- Support multiple languages
-- Offer an accessible and user-friendly interface
-
----
-
-## ✨ Features
-
-- 📷 **Live Camera-Based Detection**  
-  Captures hand gestures in real time using a webcam.
-
-- ✋ **Sign Language Recognition**  
-  Detects and interprets hand signs using computer vision and ML models.
-
-- 📝 **Sign → Text Conversion**  
-  Converts recognized signs into readable text instantly.
-
-- 🔊 **Text → Voice Output**  
-  Converts detected text into speech using the Web Speech API.
-
-- 🌍 **Multilingual Support**  
-  Supports multiple languages for broader usability.
-
-- ♿ **Accessible UI**  
-  Designed specifically for deaf and mute users.
+- **Light Lavender & Soft Purple Dashboard** with 8 dedicated pages:
+  1. **Home Dashboard** — Project overview, dataset status, model summary, quick navigation.
+  2. **Live Sign Detection** — Real-time webcam tracking with MediaPipe (up to 2 hands, 21 landmarks/hand), live ML prediction or rule-based baseline, confidence display, no-hand detection handling, duplicate suppression, Start/Stop/Clear/Speak buttons.
+  3. **Live Model Comparison** — Sends the same webcam frame independently to the trained **HOG + SVM** and **2D-CNN** models and displays predicted sign, estimated model probability, inference time, agreement/disagreement, live agreement rate, bounded history, and Text-to-Speech output.
+  4. **Text to Speech** — Browser speech synthesis (`en-IN`, `ta-IN`, `hi-IN`) with Repeat, Clear, Speed, Pitch, and Voice controls + preserved Voice-to-Text for hearing users.
+  5. **Model Comparison** — Actual SVM vs. MLP vs. 1D-CNN metrics table, Recharts bar charts, confusion matrices, and best-model highlight.
+  6. **Dataset Information** — Verified ISL dataset registry (DOIs & CC licenses), local folder inspector, corrupted file detector, and one-click landmark preprocessing.
+  7. **Model Management** — Model availability, file sizes, active model selection, and live background training progress/logs.
+  8. **About Project** — Problem statement, objectives, architecture, methodology, algorithms, and future enhancements.
+- **Preserved Legacy Features:** Original single-page view (`/legacy`), Voice-to-Text, and Supabase multilingual translation (`translate-text` for Tamil and Hindi with safe offline fallback).
 
 ---
 
-## 🛠️ Tech Stack
+## Project Structure
 
-### Frontend
-- React + Vite
-- HTML5, CSS3, JavaScript
-
-### Computer Vision & Machine Learning
-- MediaPipe (Hand landmark detection)
-- OpenCV (Image processing)
-- TensorFlow (Gesture classification model)
-
-### Speech
-- Web Speech API (Text-to-Speech)
+```text
+├── backend/
+│   ├── main.py                    # FastAPI REST API server
+│   ├── config.py                  # Shared paths & landmark geometry constants
+│   ├── dataset/
+│   │   ├── registry.py            # Verified public ISL datasets (Mendeley, Kaggle, INCLUDE)
+│   │   ├── manager.py             # Raw folder scanner, class counts, corrupted file checks
+│   │   └── preprocessing.py       # MediaPipe 2-hand extraction & fixed-length sequences
+│   ├── ml/
+│   │   ├── preprocessing_utils.py # Shared normalization matching src/lib/landmarks.ts
+│   │   ├── svm_model.py           # Model 1: SVM (RBF kernel, scikit-learn)
+│   │   ├── mlp_model.py           # Model 2: MLP (128-64 ReLU, scikit-learn)
+│   │   ├── cnn1d_model.py         # Model 3: 1D-CNN (TensorFlow/Keras)
+│   │   └── trainer.py             # Leak-free split & real metrics evaluation
+│   ├── scripts/
+│   │   ├── prepare_dataset.py     # CLI: scan & extract landmarks
+│   │   └── train_models.py        # CLI: train & evaluate models
+│   └── tests/
+│       └── test_pipeline.py       # Automated pytest suite
+├── data/
+│   ├── raw/                       # Place downloaded ISL dataset folders here
+│   └── processed/                 # Generated .npz landmark files + metadata.json
+├── models/                        # Saved trained models (.joblib / .keras)
+├── evaluation_results/            # Generated real metrics.json
+├── src/                           # React + TypeScript + Vite frontend
+├── supabase/                      # Preserved Supabase edge functions
+├── requirements.txt               # Python dependencies (Windows 11, 8 GB RAM CPU)
+├── .env.example                   # Environment template
+├── PROJECT_ANALYSIS.md            # Phase 1 inspection report
+├── IMPLEMENTATION_PLAN.md         # Engineering plan
+├── TODO.md                        # Task tracker
+├── SYSTEM_ARCHITECTURE.md         # Architecture & shared normalization spec
+├── DATASET_GUIDE.md               # Verified ISL download & setup instructions
+├── MODEL_TRAINING_GUIDE.md        # Training & evaluation guide
+└── API_DOCUMENTATION.md           # FastAPI endpoints reference
+```
 
 ---
 
-## 🧠 System Workflow
+## Exact Windows 11 Setup & Run Commands
 
-1. Camera captures live video stream  
-2. MediaPipe detects hand landmarks  
-3. ML model classifies the gesture  
-4. Gesture is converted into text  
-5. Optional voice output is generated  
-6. Result is displayed on the UI in real time  
+> **Windows Tip (`MAX_PATH`):** Because the extracted GitHub folder name is very long, if Windows shows `FileNotFoundError` for `__pycache__` or long-path errors when installing `tensorflow-cpu` / `node_modules`, either rename/move the project folder to a short path like `C:\SignSpeak`, or pass `-B` to Python (`python -B -m ...`).
 
----
+Open **PowerShell** inside the project folder (`Real-Time-Sign-Language-To-Voice-For-People-With-Hearing-And-Speech-Impairments-main`).
 
-## 🚀 How to Run the Project
+### 1. Install Dependencies
 
-### Prerequisites
-- Node.js (v16 or above)
-- npm or yarn
-- Webcam-enabled device
-- Modern browser (Chrome recommended)
-
----
-
-### Installation
-
-```bash
+**Frontend (Node.js 18+):**
+```powershell
 npm install
+```
+
+**Backend (Python 3.10+, recommended virtual environment):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+*(Optional: If TensorFlow is too heavy or slow to install on 8 GB RAM, you can skip `tensorflow-cpu`; SVM and MLP will still train and run completely.)*
+
+### 2. Download and Prepare an ISL Dataset
+
+See **[DATASET_GUIDE.md](DATASET_GUIDE.md)** for verified download links (Mendeley Multimodal ISL, Kaggle ISL by Prathum Arikeri, or AI4Bharat INCLUDE). Extract class folders under `data/raw/`, then run:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m backend.scripts.prepare_dataset --scan-only
+python -m backend.scripts.prepare_dataset --max-per-class 200 --seq-len 20
+```
+
+### 3. Train the Machine Learning Models
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m backend.scripts.train_models
+```
+
+### 4. Start the Backend (Terminal 1)
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+```
+Backend API runs at `http://127.0.0.1:8000` (Swagger docs at `http://127.0.0.1:8000/docs`).
+
+### 5. Start the Frontend (Terminal 2)
+
+```powershell
 npm run dev
+```
+Open **`http://localhost:8080`** in **Google Chrome** or **Microsoft Edge**.
 
+### 6. Run Tests & Build Verification
+
+```powershell
+# Frontend type-check & production build
+npx tsc --noEmit
+npm run build
+
+# Backend automated tests (uses temporary synthetic fixtures; leaves real metrics clean)
+.\.venv\Scripts\Activate.ps1
+pytest backend/tests/test_pipeline.py -v
 ```
 
-### Project Structure
-```
+---
 
-SignSpeak/
-│
-├── src/
-│   ├── components/        # UI components
-│   ├── hooks/             # Camera & detection logic
-│   ├── ml/                # ML models & classifiers
-│   ├── utils/             # Helper utilities
-│   └── App.jsx
-│
-├── public/
-├── package.json
-└── README.md
+## Important Disclosures
 
-
-```
-### 📝 Project Abstract
-
-SignSpeak is a real-time sign language interpretation system aimed at assisting individuals with hearing and speech impairments. The system leverages computer vision and machine learning techniques to recognize hand gestures from live video input and convert them into textual and audible output. By integrating modern web technologies and accessibility-focused design principles, SignSpeak enables inclusive communication and demonstrates the practical application of AI-driven assistive technologies.
-
-
-
-### 📸 Screenshots
-
-<img width="1919" height="797" alt="image" src="https://github.com/user-attachments/assets/16485fe9-b9a8-4cae-baf9-10e09bca4c4e" />
-
-<img width="1919" height="1030" alt="image" src="https://github.com/user-attachments/assets/ff6784f2-cda9-454d-8e62-10c926acd66c" />
-
-<img width="1303" height="957" alt="image" src="https://github.com/user-attachments/assets/f5036ca9-b842-4e03-a0f4-59a44e6589b7" />
-
-### Result:
-The SignSpeak system successfully detects sign language gestures in real time, converts them into readable text, and generates corresponding voice output. The application demonstrates accurate gesture recognition, low-latency response, and an accessible user interface, enabling effective communication for people with hearing and speech impairments.
+1. **Legacy Rule-Based Classifier:** The original `SignDetection.tsx` classifier used hand-coded finger-extension rules (not ML). It is preserved as an honest **Rule-Based Heuristic Baseline** (`src/lib/ruleBaseline.ts`).
+2. **Existing Alphabet Images:** `public/signs/alphabets/A.png`–`Z.png` are **one-handed ASL** reference illustrations, **not** ISL signs. They are excluded from ISL model training.
+3. **Current Scope:** Recognizes isolated signs/characters supported by the active trained model. Continuous full-sentence ISL grammar translation is listed as a future enhancement.
