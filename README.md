@@ -1,6 +1,6 @@
 # SignSync: A Real-Time Sign Recognition and Communication System Using Landmark-Based Machine Learning
 
-Final-year engineering project for assisting people with hearing and speech impairments using **MediaPipe Hand Tracking**, **Indian Sign Language (ISL) Machine Learning Models (SVM, MLP, 1D-CNN)**, **Static Image Comparison (HOG + SVM vs. 2D-CNN)**, **FastAPI**, **React + TypeScript + Vite**, and **Web Speech Synthesis**.
+ project for assisting people with hearing and speech impairments using **MediaPipe Hand Tracking**, **Indian Sign Language (ISL) Machine Learning Models (SVM, MLP, 1D-CNN)**, **Static Image Comparison (HOG + SVM vs. 2D-CNN)**, **FastAPI**, **React + TypeScript + Vite**, and **Web Speech Synthesis**.
 
 > **Honest Note:** Raw and processed ISL image/video datasets (`data/raw/`, `data/processed/`) are excluded from Git due to their large size (~6.48 GB locally). Historical six-fold LOSO evaluation results are stored separately in `evaluation_results/`, and deployment live-comparison models are stored in `models/experiments/`. Accuracy, precision, recall, F1-score, and confusion matrix values come strictly from real evaluation runs.
 
